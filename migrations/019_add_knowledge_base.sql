@@ -1,0 +1,27 @@
+-- Knowledge base page: menu item and UI strings
+
+INSERT IGNORE INTO translations (locale, category, key_name, translation) VALUES
+('en', 'menu', 'kb', 'Knowledge base'),
+('ru', 'menu', 'kb', 'База знаний'),
+('es', 'menu', 'kb', 'Base de conocimiento'),
+('de', 'menu', 'kb', 'Wissensdatenbank'),
+('fr', 'menu', 'kb', 'Base de connaissances'),
+('zh', 'menu', 'kb', '知识库'),
+('en', 'kb', 'title', 'Knowledge base'),
+('ru', 'kb', 'title', 'База знаний'),
+('es', 'kb', 'title', 'Base de conocimiento'),
+('de', 'kb', 'title', 'Wissensdatenbank'),
+('fr', 'kb', 'title', 'Base de connaissances'),
+('zh', 'kb', 'title', '知识库'),
+('en', 'kb', 'hint', 'Guides for setting up clients and devices'),
+('ru', 'kb', 'hint', 'Инструкции по настройке клиентов и устройств'),
+('es', 'kb', 'hint', 'Guías para configurar clientes y dispositivos'),
+('de', 'kb', 'hint', 'Anleitungen zur Einrichtung von Clients und Geräten'),
+('fr', 'kb', 'hint', 'Guides de configuration des clients et appareils'),
+('zh', 'kb', 'hint', '客户端与设备配置指南'),
+('en', 'kb', 'back', 'All guides'),
+('ru', 'kb', 'back', 'Все инструкции'),
+('es', 'kb', 'back', 'Todas las guías'),
+('de', 'kb', 'back', 'Alle Anleitungen'),
+('fr', 'kb', 'back', 'Tous les guides'),
+('zh', 'kb', 'back', '全部指南');

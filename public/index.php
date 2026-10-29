@@ -23,6 +23,7 @@ require_once __DIR__ . '/../inc/View.php';
 require_once __DIR__ . '/../inc/VpnServer.php';
 require_once __DIR__ . '/../inc/VpnClient.php';
 require_once __DIR__ . '/../inc/ClientGroup.php';
+require_once __DIR__ . '/../inc/KnowledgeBase.php';
 require_once __DIR__ . '/../inc/Translator.php';
 require_once __DIR__ . '/../inc/JWT.php';
 require_once __DIR__ . '/../inc/PanelImporter.php';
@@ -688,6 +689,29 @@ Router::get('/clients/{id}/download', function ($params) {
         http_response_code(404);
         echo 'Client not found';
     }
+});
+
+// ---- Knowledge base ----
+
+Router::get('/kb', function () {
+    requireAuth();
+
+    View::render('kb/index.twig', [
+        'articles' => KnowledgeBase::articles(),
+    ]);
+});
+
+Router::get('/kb/{slug}', function ($params) {
+    requireAuth();
+
+    $article = KnowledgeBase::get((string)$params['slug']);
+    if (!$article) {
+        http_response_code(404);
+        echo 'Article not found';
+        return;
+    }
+
+    View::render('kb/article.twig', ['article' => $article]);
 });
 
 // ---- Client groups ----

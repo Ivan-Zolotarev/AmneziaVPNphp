@@ -1,0 +1,28 @@
+{% extends "layout.twig" %}
+{% block title %}{{ t('kb.title') }}{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 py-8">
+  <div class="mb-6">
+    <h1 class="text-3xl font-bold">{{ t('kb.title') }}</h1>
+    <p class="text-gray-600">{{ t('kb.hint') }}</p>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    {% for slug, article in articles %}
+    <a href="/kb/{{ slug }}" class="bg-white rounded shadow p-6 hover:shadow-lg transition block">
+      <div class="flex items-center mb-3">
+        <i class="fas {{ article.icon }} text-purple-600 text-2xl mr-3"></i>
+        <h3 class="font-bold">{{ article.title }}</h3>
+      </div>
+      <p class="text-gray-600 text-sm mb-3">{{ article.summary }}</p>
+      <div>
+        {% for tag in article.tags %}
+        <span class="inline-block px-2 py-1 bg-purple-50 text-purple-700 rounded text-xs mr-1">{{ tag }}</span>
+        {% endfor %}
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}
